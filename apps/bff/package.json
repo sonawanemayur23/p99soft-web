@@ -14,7 +14,7 @@
     "@hono/node-server": "^1.14.0",
     "@p99/content": "workspace:*",
     "@p99/contracts": "workspace:*",
-    "hono": "^4.7.0",
+    "hono": "^4.13.26",
     "qs": "^6.14.0",
     "zod": "^3.24.0"
   },
