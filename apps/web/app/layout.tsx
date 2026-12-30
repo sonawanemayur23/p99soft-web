@@ -1,11 +1,13 @@
 // filepath: apps/web/app/layout.tsx
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import localFont from "next/font/local";
 import { bff } from "@/lib/bff";
 import { SITE_URL } from "@/lib/seo";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { GoogleAnalytics } from "@/components/site/GoogleAnalytics";
 import "./globals.css";
 
 // Self-hosted variable fonts: no third-party font request, no layout shift.
@@ -37,6 +39,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Header nav={site.nav} cta={site.primaryCta} />
         <main id="main">{children}</main>
         <Footer site={site} />
+        <Suspense fallback={null}>
+          <GoogleAnalytics />
+        </Suspense>
       </body>
     </html>
   );

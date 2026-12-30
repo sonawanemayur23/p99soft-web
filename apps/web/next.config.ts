@@ -17,6 +17,15 @@ const config: NextConfig = {
       { protocol: "https", hostname: "**.p99soft.com" },
     ],
   },
+  // First-party analytics proxy: gtag.js and /g/collect hits go through this
+  // origin so ad-blocker rules on googletagmanager.com / google-analytics.com
+  // don't match. Paired with transport_url in components/site/GoogleAnalytics.tsx.
+  async rewrites() {
+    return [
+      { source: "/metrics/js", destination: "https://www.googletagmanager.com/gtag/js" },
+      { source: "/metrics/:path*", destination: "https://www.google-analytics.com/:path*" },
+    ];
+  },
   // Old Framer URLs. Service and bank/logistics industry slugs were kept, so they need no redirect.
   // Migrated blog posts must keep their old slug for /blog/:slug to land on the right insight.
   // /healthcare-and-life-sciences is not redirected: it is a CMS page that reuses the old URL.

@@ -19,10 +19,12 @@
     "@strapi/database": "5.62.0",
     "@strapi/plugin-users-permissions": "5.62.0",
     "@strapi/strapi": "5.62.0",
+    "@tailwindcss/oxide-darwin-arm64": "^4.3.5",
     "better-sqlite3": "12.11.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.30.3",
+    "sharp": "^0.35.6",
     "styled-components": "^6.0.0"
   },
   "devDependencies": {
@@ -38,5 +40,10 @@
   "strapi": {
     "uuid": "416ce38a-f79c-4c64-becc-b980e55df78c",
     "installId": "223dd5f94057d706ba74d636728a72f97cd073028766a7fc64190e57e771624c"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true
   }
 }

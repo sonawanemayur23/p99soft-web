@@ -12,6 +12,8 @@ const Env = z.object({
   SITE_URL: z.string().url().default("https://p99soft.com"),
   CACHE_TTL: z.coerce.number().default(300),
   CORS_ORIGINS: z.string().default("http://localhost:3000"),
+  // Salesforce Web-to-Lead org id (00D...). Empty disables the Salesforce push.
+  SF_ORG_ID: z.string().default(""),
 });
 
 export type Env = z.infer<typeof Env>;

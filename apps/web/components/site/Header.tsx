@@ -165,7 +165,8 @@ export function Header({ nav, cta }: { nav: NavItem[]; cta: Cta }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 top-[4.5rem] overflow-y-auto bg-white lg:hidden"
+            data-lenis-prevent
+            className="fixed inset-x-0 top-[4.5rem] h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain bg-white lg:hidden"
           >
             <nav aria-label="Mobile" className="container-x pt-6 pb-16">
               {nav.map((item, i) => (

@@ -62,9 +62,14 @@ export function ContactForm({ topics }: { topics: string[] }) {
           <Field name="role" label="Role (optional)" autoComplete="organization-title" error={err("role")} />
           <label className="sm:col-span-2">
             <span className="text-sm font-semibold">Topic</span>
-            <select name="topic" defaultValue={preset} className="mt-2 w-full rounded-2xl bg-mist px-4 py-3.5 ring-1 ring-line ring-inset focus:ring-2 focus:ring-sky focus:outline-none">
-              {topics.map((t) => <option key={t}>{t}</option>)}
-            </select>
+            <span className="relative mt-2 block">
+              <select name="topic" defaultValue={preset} className="w-full appearance-none rounded-2xl bg-mist px-4 py-3.5 pr-11 ring-1 ring-line ring-inset focus:ring-2 focus:ring-sky focus:outline-none">
+                {topics.map((t) => <option key={t}>{t}</option>)}
+              </select>
+              <svg viewBox="0 0 16 16" aria-hidden className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-slate">
+                <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
           </label>
           <label className="sm:col-span-2">
             <span className="text-sm font-semibold">Which journey hurts most?</span>
